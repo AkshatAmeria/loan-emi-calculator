@@ -1,6 +1,5 @@
 import { memo } from 'react';
 
-// memo: a field re-renders only when its own value or error changes.
 const InputField = memo(function InputField({ label, name, value, error, onChange }) {
   const errorId = `${name}-error`;
 

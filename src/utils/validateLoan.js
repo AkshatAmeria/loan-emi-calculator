@@ -1,5 +1,3 @@
-// Returns an error message for each invalid field.
-// An empty object means everything is valid.
 export function validateLoan({ amount, rate, years }) {
   const errors = {};
 

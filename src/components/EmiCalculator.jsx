@@ -8,10 +8,8 @@ import { validateLoan } from '../utils/validateLoan.js';
 const DEFAULT_LOAN = { amount: '500000', rate: '10', years: '5' };
 
 function EmiCalculator() {
-  // Values are kept as text, exactly as typed, so a field can be empty.
   const [loan, setLoan] = useState(DEFAULT_LOAN);
 
-  // One handler for all fields: the input's name tells us which value to update.
   const handleChange = useCallback((event) => {
     const { name, value } = event.target;
     setLoan((previousLoan) => ({ ...previousLoan, [name]: value }));

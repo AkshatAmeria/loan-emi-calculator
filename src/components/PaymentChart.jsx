@@ -1,9 +1,7 @@
 import { useCallback, useState } from 'react';
 import { formatCurrency } from '../utils/formatCurrency.js';
 
-// Pie chart: how much of the total payment is principal and how much is interest.
 function PaymentChart({ principal, interest }) {
-  // The slice under the pointer and where to show its tooltip, or null.
   const [tooltip, setTooltip] = useState(null);
 
   const handlePointerMove = useCallback((event) => {
@@ -35,7 +33,6 @@ function PaymentChart({ principal, interest }) {
           onPointerMove={handlePointerMove}
           onPointerLeave={hideTooltip}
         >
-          {/* A full circle for the principal, with the interest slice drawn on top */}
           <circle className="pie-principal" data-slice="principal" cx="50" cy="50" r="50" />
           {interest > 0 && <InterestSlice startPercent={principalPercent} />}
         </svg>
@@ -58,7 +55,6 @@ function PaymentChart({ principal, interest }) {
   );
 }
 
-// The slice runs clockwise from startPercent back to the top of the circle.
 function InterestSlice({ startPercent }) {
   const angle = (startPercent / 100) * 2 * Math.PI;
   const startX = 50 + 50 * Math.sin(angle);
@@ -72,7 +68,6 @@ function InterestSlice({ startPercent }) {
         data-slice="interest"
         d={`M 50 50 L ${startX} ${startY} A 50 50 0 ${isMoreThanHalf} 1 50 0 Z`}
       />
-      {/* Thin white lines between the two slices */}
       <path className="pie-divider" fill="none" d={`M 50 0 L 50 50 L ${startX} ${startY}`} />
     </>
   );

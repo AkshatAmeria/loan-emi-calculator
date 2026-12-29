@@ -9,8 +9,6 @@ body {
   font-family: system-ui, sans-serif;
 }
 
-/* Header and logo */
-
 .header {
   display: flex;
   justify-content: flex-start;
@@ -35,8 +33,6 @@ body {
   color: #5b6677;
   font-size: 14px;
 }
-
-/* Calculator (mobile first: inputs on top, results below) */
 
 .page {
   padding: 32px 16px;
@@ -89,8 +85,6 @@ input[aria-invalid='true'] {
   font-size: 14px;
 }
 
-/* Result */
-
 .result,
 .result-empty {
   margin: 0 0 24px;
@@ -128,8 +122,6 @@ button {
 button:hover {
   background: #f3f5f8;
 }
-
-/* Pie chart */
 
 .chart {
   display: flex;
@@ -177,7 +169,6 @@ button:hover {
   filter: brightness(1.15);
 }
 
-/* Sits just above the pointer. Its left and top are set in PaymentChart.jsx. */
 .tooltip {
   position: absolute;
   transform: translate(-50%, calc(-100% - 12px));
@@ -224,8 +215,6 @@ button:hover {
 .legend-amount {
   color: #5b6677;
 }
-
-/* Laptop: inputs on the left, results on the right */
 
 @media (min-width: 768px) {
   .card {
