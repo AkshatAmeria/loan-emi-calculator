@@ -13,7 +13,7 @@ body {
 
 .header {
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   padding: 16px;
   background: #ffffff;
   border-bottom: 1px solid #dde2ea;
@@ -36,19 +36,24 @@ body {
   font-size: 14px;
 }
 
-/* Calculator */
+/* Calculator (mobile first: inputs on top, results below) */
 
 .page {
   padding: 32px 16px;
 }
 
 .card {
-  max-width: 440px;
+  max-width: 880px;
   margin: 0 auto;
   padding: 24px;
   background: #ffffff;
   border: 1px solid #dde2ea;
   border-radius: 12px;
+}
+
+.calculator {
+  display: grid;
+  gap: 24px;
 }
 
 h1 {
@@ -88,7 +93,7 @@ input[aria-invalid='true'] {
 
 .result,
 .result-empty {
-  margin: 24px 0 16px;
+  margin: 0 0 24px;
   padding: 16px;
   background: #eef4ff;
   border-radius: 8px;
@@ -122,4 +127,113 @@ button {
 
 button:hover {
   background: #f3f5f8;
+}
+
+/* Pie chart */
+
+.chart {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  margin: 0;
+}
+
+.pie-wrapper {
+  position: relative;
+  width: 160px;
+  height: 160px;
+}
+
+.pie {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.pie-principal {
+  fill: #257de0;
+}
+
+.pie-interest {
+  fill: #f47230;
+}
+
+.pie-divider {
+  stroke: #ffffff;
+  stroke-width: 1.25;
+  pointer-events: none;
+}
+
+.pie-principal,
+.pie-interest {
+  cursor: pointer;
+  transition: filter 0.15s;
+}
+
+.pie-principal:hover,
+.pie-interest:hover {
+  filter: brightness(1.15);
+}
+
+/* Sits just above the pointer. Its left and top are set in PaymentChart.jsx. */
+.tooltip {
+  position: absolute;
+  transform: translate(-50%, calc(-100% - 12px));
+  padding: 8px 12px;
+  background: #1c2533;
+  border-radius: 8px;
+  color: #ffffff;
+  font-size: 14px;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.tooltip strong {
+  display: block;
+  font-size: 16px;
+}
+
+.legend {
+  display: grid;
+  gap: 12px;
+}
+
+.legend-item {
+  display: flex;
+  gap: 8px;
+}
+
+.legend-color {
+  width: 14px;
+  height: 14px;
+  margin-top: 3px;
+  border-radius: 4px;
+}
+
+.legend-principal {
+  background: #257de0;
+}
+
+.legend-interest {
+  background: #f47230;
+}
+
+.legend-amount {
+  color: #5b6677;
+}
+
+/* Laptop: inputs on the left, results on the right */
+
+@media (min-width: 768px) {
+  .card {
+    padding: 32px;
+  }
+
+  .calculator {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
 }

@@ -14,3 +14,10 @@ test('splits the amount equally when interest is 0%', () => {
   expect(result.monthlyEmi).toBe(10000);
   expect(result.totalInterest).toBe(0);
 });
+
+test('0% interest is exactly zero even when the EMI does not divide evenly', () => {
+  const result = calculateEmi(100000000, 0, 30);
+
+  expect(result.totalInterest).toBe(0);
+  expect(result.totalPayment).toBe(100000000);
+});

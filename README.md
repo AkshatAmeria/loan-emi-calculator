@@ -7,6 +7,8 @@ A small React app that calculates the monthly EMI and total interest for a loan.
 - Inputs for loan amount, yearly interest rate and tenure
 - A clear error message under any invalid field
 - Monthly EMI, total interest and total payment, updated as you type
+- Pie chart of principal and interest, with details on hover
+- Works on mobile and laptop screens
 
 ## Run it
 
@@ -55,6 +57,7 @@ src/
     EmiCalculator.jsx     Holds the state and connects everything
     InputField.jsx        Label, input and error message
     EmiResult.jsx         Shows the results
+    PaymentChart.jsx      Pie chart of principal and interest
     Logo.jsx              Logo, or a placeholder until one is added
   utils/
     calculateEmi.js       The EMI formula

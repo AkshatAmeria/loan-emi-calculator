@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useState } from 'react';
 import InputField from './InputField.jsx';
 import EmiResult from './EmiResult.jsx';
+import PaymentChart from './PaymentChart.jsx';
 import { calculateEmi } from '../utils/calculateEmi.js';
 import { validateLoan } from '../utils/validateLoan.js';
 
@@ -31,35 +32,45 @@ function EmiCalculator() {
     <section className="card">
       <h1>Loan EMI Calculator</h1>
 
-      <InputField
-        label="Loan amount (₹)"
-        name="amount"
-        value={loan.amount}
-        error={errors.amount}
-        onChange={handleChange}
-      />
-      <InputField
-        label="Interest rate (% per year)"
-        name="rate"
-        value={loan.rate}
-        error={errors.rate}
-        onChange={handleChange}
-      />
-      <InputField
-        label="Tenure (years)"
-        name="years"
-        value={loan.years}
-        error={errors.years}
-        onChange={handleChange}
-      />
+      <div className="calculator">
+        <div className="inputs">
+          <InputField
+            label="Loan amount (₹)"
+            name="amount"
+            value={loan.amount}
+            error={errors.amount}
+            onChange={handleChange}
+          />
+          <InputField
+            label="Interest rate (% per year)"
+            name="rate"
+            value={loan.rate}
+            error={errors.rate}
+            onChange={handleChange}
+          />
+          <InputField
+            label="Tenure (years)"
+            name="years"
+            value={loan.years}
+            error={errors.years}
+            onChange={handleChange}
+          />
 
-      <div aria-live="polite">
-        <EmiResult result={result} />
+          <button type="button" onClick={handleReset}>
+            Reset
+          </button>
+        </div>
+
+        <div className="output">
+          <div aria-live="polite">
+            <EmiResult result={result} />
+          </div>
+
+          {result && (
+            <PaymentChart principal={Number(loan.amount)} interest={result.totalInterest} />
+          )}
+        </div>
       </div>
-
-      <button type="button" onClick={handleReset}>
-        Reset
-      </button>
     </section>
   );
 }
