@@ -1,0 +1,125 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f3f5f8;
+  color: #1c2533;
+  font-family: system-ui, sans-serif;
+}
+
+/* Header and logo */
+
+.header {
+  display: flex;
+  justify-content: center;
+  padding: 16px;
+  background: #ffffff;
+  border-bottom: 1px solid #dde2ea;
+}
+
+.logo {
+  height: 56px;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.logo-placeholder {
+  display: grid;
+  place-items: center;
+  width: 180px;
+  height: 56px;
+  border: 2px dashed #a9b3c2;
+  border-radius: 8px;
+  color: #5b6677;
+  font-size: 14px;
+}
+
+/* Calculator */
+
+.page {
+  padding: 32px 16px;
+}
+
+.card {
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 24px;
+  background: #ffffff;
+  border: 1px solid #dde2ea;
+  border-radius: 12px;
+}
+
+h1 {
+  margin: 0 0 20px;
+  font-size: 24px;
+}
+
+.field {
+  margin-bottom: 16px;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #a9b3c2;
+  border-radius: 8px;
+  font: inherit;
+}
+
+input[aria-invalid='true'] {
+  border-color: #c0271d;
+}
+
+.error {
+  margin: 6px 0 0;
+  color: #c0271d;
+  font-size: 14px;
+}
+
+/* Result */
+
+.result,
+.result-empty {
+  margin: 24px 0 16px;
+  padding: 16px;
+  background: #eef4ff;
+  border-radius: 8px;
+}
+
+.result-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+}
+
+.result-row dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.result-main {
+  font-size: 20px;
+}
+
+button {
+  width: 100%;
+  padding: 10px;
+  background: #ffffff;
+  border: 1px solid #a9b3c2;
+  border-radius: 8px;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #f3f5f8;
+}
